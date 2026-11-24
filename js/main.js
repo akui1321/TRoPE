@@ -98,7 +98,6 @@
     players.forEach(p=>p.dispose());players=[];gallery.replaceChildren();
     cases.slice(page*perPage,(page+1)*perPage).forEach(info=>{const p=createCase(info);players.push(p);gallery.append(p.card);});
     [...dots.children].forEach((dot,index)=>{const selected=index===page;dot.classList.toggle('x-carousel-page-active',selected);dot.setAttribute('aria-current',selected?'page':'false');});
-    document.getElementById('page-status').textContent=`Page ${page+1} of ${pageCount} · Examples ${page*perPage}–${Math.min((page+1)*perPage,cases.length)-1} of ${cases.length}`;
   }
   function go(index){page=(index+pageCount)%pageCount;render();}
   for(let i=0;i<pageCount;i++){

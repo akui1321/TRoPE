@@ -37,12 +37,29 @@ button:focus-visible, a:focus-visible, video:focus-visible { outline: 3px solid 
 .x-carousel-nav button { flex-shrink: 0; }
 .x-carousel-page { display: block; border: 0; padding: 0; }
 .x-carousel-page.x-carousel-page-active { width: 13px; height: 13px; }
-.page-status { text-align: center; color: #888; font-size: 12px; margin: 8px 0; }
 .citation-actions { display: flex; align-items: center; gap: 12px; margin: 20px 16px 0; }
 .citation-actions .x-button { box-shadow: none; }
 #copy-status { font-size: 12px; color: #6567c9; }
 .bibtex { display: block; justify-content: unset; overflow-wrap: anywhere; white-space: pre-wrap; margin: 16px; line-height: 1.65; font-weight: 400; }
-.bibtex code { font-family: Consolas, monospace; }
+.bibtex.x-gradient-block {
+  width:auto;
+  min-height:148px;
+  margin:16px;
+  padding:24px 28px;
+  text-align:center;
+  font-size:12px;
+  font-weight:400;
+  line-height:1.45;
+}
+.bibtex code {
+  display:block;
+  width:max-content;
+  max-width:100%;
+  margin:0 auto;
+  text-align:left;
+  font-family:Consolas,monospace;
+  white-space:pre-wrap;
+}
 section > .x-note { line-height: 1.6; }
 @media (max-width: 700px) {
   #main { padding-top: 46px; padding-bottom: 80px; }
@@ -59,6 +76,7 @@ section > .x-note { line-height: 1.6; }
   .result-card { margin-left: 0; margin-right: 0; padding: 12px; }
   .results-note { margin: 12px 8px 22px; }
   .bibtex { margin: 16px 0; padding: 16px; font-size: 12px; }
+  .bibtex.x-gradient-block { min-height:0; margin:16px 0; padding:20px 16px; font-size:11px; }
   .time-label { min-width: 38px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
@@ -70,3 +88,16 @@ section > .x-note { line-height: 1.6; }
 #teaser.teaser-figure { margin:32px 0 0; }
 #teaser a, #teaser picture { display:block; width:100%; }
 #teaser img { display:block; width:100%; height:auto; }
+#links a.resource-button, #links a.resource-button:hover {
+  box-sizing:border-box;
+  width:132px;
+  height:38px;
+  padding:0 12px;
+  font-size:16px;
+}
+#links a.resource-button:hover { transform:scale(1.03); }
+.resource-text { display:flex; flex-direction:column; align-items:center; line-height:1.2; }
+.resource-text small { font-size:10px; margin-top:2px; white-space:nowrap; }
+@media(max-width:700px) {
+  #links a.resource-button, #links a.resource-button:hover { width:94px; padding:0 8px; font-size:14px; }
+}
