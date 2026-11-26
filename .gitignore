@@ -1,5 +1,8 @@
 __pycache__/
 *.py[cod]
+.cache/
+outputs/
+checkpoints/
+*.pt
+*.pth
 .DS_Store
-.env
-.env.*

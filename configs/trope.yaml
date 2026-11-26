@@ -1,0 +1,43 @@
+# Method: Secs. 3.2–3.4 and Appendix A.2.4.
+trope:
+  modes: 16
+  min_component: 16
+  spectral_clip: 10.0
+  taus: [0.25, 1.0, 4.0, 16.0]
+  anchors: 1024
+  num_frequencies: 8
+  frequency_min: 0.5
+  frequency_max: 16.0
+  plta_heads: 12
+  neighbors: 16
+  max_face_hops: 8
+  vertex_hops: 1
+  gamma: 0.5
+  query_chunk: 256
+  cache_dir: .cache/topology
+  rho: 0.01
+  tail_weight: 0.01
+  tail_warmup: 200
+
+training:
+  frames: 12
+  stride: 2
+  time_reverse_prob: 0.5
+  num_shape_samples: 4096
+  num_pcd_samples: 4096
+  batch_size_per_gpu: 8
+  grad_accum_steps: 1
+  lr: 0.00003
+  new_lr: 0.0009
+  beta1: 0.9
+  beta2: 0.95
+  weight_decay: 0.05
+  warmup: 500
+  train_steps: 42600
+  grad_clip_norm: 1.0
+  num_workers: 4
+  use_checkpoint: true
+  grad_checkpoint_every: 1
+  use_amp: true
+  checkpoint_every: 500
+  print_every: 20
