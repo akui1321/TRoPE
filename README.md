@@ -3,6 +3,7 @@
 <a href='https://akui1321.github.io/TRoPE/'><img src='https://img.shields.io/badge/Project-Page-green'></a>
 <a href='https://arxiv.org/pdf/2611.23933'><img src='https://img.shields.io/badge/Paper-arXiv-red'></a>
 <a href='https://huggingface.co/chengzgui/TRoPE'><img src='https://img.shields.io/badge/Weights-Hugging%20Face-yellow'></a>
+<a href='https://huggingface.co/datasets/chengzgui/MeshSticking-4D'><img src='https://img.shields.io/badge/Dataset-MeshSticking--4D-yellow'></a>
 
 This repo provides the official implementation of **TRoPE**, a topology-aware relative positional encoding for video-to-4D mesh generation. Given a reference mesh and a monocular video, TRoPE makes mesh connectivity explicit in motion retrieval to reduce sticking artifacts and improve motion fidelity.
 
@@ -65,7 +66,17 @@ For inference, place the following inputs in one folder:
 
 You can find an example setup in `./examples/0`. For a video already prepared with a black background, add `--no-segmentation`.
 
-For training, prepare the dataset in the following layout:
+For training, download [MeshSticking-4D](https://huggingface.co/datasets/chengzgui/MeshSticking-4D) and extract the training split:
+
+```bash
+hf download chengzgui/MeshSticking-4D --repo-type dataset \
+  --include download.py downloads.json samples.csv --local-dir MeshSticking-4D
+python MeshSticking-4D/download.py --split train --output data
+```
+
+The downloader generates `data/train_weighted.lst`. For a training subset, follow the instructions on the dataset page and use `data/train_subset_weighted.lst`.
+
+Training data follows this layout:
 
 ```text
 data/
@@ -74,23 +85,23 @@ data/
 │   ├── uv_face_texture.npz
 │   └── frame_*.npy
 └── images/<name>_images/
-    └── camera_*/frame_*.png
+    └── camera_*/frame_*.jpg
 ```
 
-Each line in the split list contains one `<name>`. Mesh frames must share vertex indexing, and image filenames must match the mesh frame numbers. The UV file contains `face_uvs` and `texture_array`. JPG images are also supported.
+Each line in the split list contains one `<name>`. Mesh frames must share vertex indexing, and image filenames must match the mesh frame numbers. The UV file contains `face_uvs` and `texture_array`. PNG images are also supported.
 
 ## Training
-
-**MeshSticking-4D benchmark: coming soon.**
 
 Download the original Motion324 checkpoint from its [model page](https://huggingface.co/River-Chen/Motion324/tree/main), then fine-tune TRoPE:
 
 ```bash
+hf download River-Chen/Motion324 ckpt_0000000000060000.pt --local-dir checkpoints/Motion324
+
 python src/train.py \
   --motion324-root ../Motion324 \
-  --init-checkpoint /path/to/motion324.pt \
-  --data-root /path/to/data \
-  --train-split /path/to/train.lst \
+  --init-checkpoint checkpoints/Motion324/ckpt_0000000000060000.pt \
+  --data-root data \
+  --train-split data/train_weighted.lst \
   --output outputs/train
 ```
 
